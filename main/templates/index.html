@@ -1,0 +1,31 @@
+<h1>Привет, {{ username }}!</h1>
+
+<ul>
+{% for num in numbers %}
+    <li>{{ num }}</li>
+{% endfor %}
+</ul>
+
+<p>Заголовок: {{ info.title }}</p>
+<p>Автор: {{ info.author }}</p>
+
+<p>Текущая дата и время: {{ date|date:"d.m.Y H:i" }}</p>
+
+{% if posts %}
+    {% for post in posts %}
+        <h2>{{ post.title }}</h2>
+        <p>{{ post.text }}</p>
+    {% endfor %}
+{% else %}
+    <p>Нет записей</p>
+{% endif %}
+
+{% if age >= 18 %}
+    <p>Доступ разрешён</p>
+{% else %}
+    <p>Доступ запрещён</p>
+{% endif %}
+
+<p>Имя: {{ name }}</p>
+<p>Возраст: {{ age }}</p>
+<p>Город: {{ city }}</p>
